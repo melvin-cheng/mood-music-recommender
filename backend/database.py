@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from dotenv import load_dotenv
 from sqlalchemy import JSON, Column, DateTime
 from sqlmodel import Field, Session, SQLModel, create_engine
+from uuid import UUID
 
 load_dotenv()  # reads .env
 
@@ -16,6 +17,7 @@ class Entry(SQLModel, table=True):
     __tablename__ = "entries"
 
     id: int | None = Field(default=None, primary_key=True)
+    user_id: UUID | None = None 
     caption: str | None = None
     image_path: str | None = None
     image_width: int | None = None

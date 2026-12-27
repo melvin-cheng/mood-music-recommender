@@ -18,8 +18,13 @@ export function SignInPage() {
     setSigningIn(true);
     setPasswordError('');
     try {
-      if ((await signIn(email, password)) === 'ok') return navigate('/', { replace: true });
-      setPasswordError('Incorrect password. Try again.');
+      const result = await signIn(email, password);
+      if (result === 'ok') return navigate('/', { replace: true });
+      setPasswordError(
+        result === 'confirm-email'
+          ? 'Confirm your email first. Check your inbox for the link.'
+          : 'Incorrect email or password. Try again.',
+      );
     } catch {
       setPasswordError('You couldn’t be signed in. Try again.');
     }

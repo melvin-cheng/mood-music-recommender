@@ -10,11 +10,9 @@ export interface Song {
 export interface Entry {
   id: number;
   caption: string | null;
-  image_path: string | null;
-  // The photo's size in pixels. The grid needs it to lay out rows before photos load.
+  image_path: string | null; 
   image_width: number | null;
   image_height: number | null;
-  // null until the backend returns moods.
   mood: string | null;
   songs: Song[];
   chosen_track_id: string | null;

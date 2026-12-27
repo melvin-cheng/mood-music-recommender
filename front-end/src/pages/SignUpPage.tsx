@@ -13,6 +13,7 @@ export function SignUpPage() {
   const [password, setPassword] = useState('');
   const [confirmation, setConfirmation] = useState('');
   const [creating, setCreating] = useState(false);
+  const [confirmingEmail, setConfirmingEmail] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string; confirmation?: string }>({});
 
   async function handleSubmit(event: FormEvent) {
@@ -26,12 +27,30 @@ export function SignUpPage() {
     setCreating(true);
     setErrors({});
     try {
-      if ((await signUp(email, password)) === 'ok') return navigate('/', { replace: true });
-      setErrors({ email: 'This email already has an account. Sign in instead.' });
+      const result = await signUp(email, password);
+      if (result === 'ok') return navigate('/', { replace: true });
+      if (result === 'confirm-email') setConfirmingEmail(true);
+      if (result === 'email-taken') setErrors({ email: 'This email already has an account. Sign in instead.' });
+      if (result === 'weak-password') setErrors({ password: 'Choose a stronger password.' });
     } catch {
       setErrors({ confirmation: 'Your account couldn’t be created. Try again.' });
     }
     setCreating(false);
+  }
+
+  if (confirmingEmail) {
+    return (
+      <main className="account page-width">
+        <h1>Vibes</h1>
+        <div>
+          <h2>Check your email</h2>
+          <p className="account-hint">Open the link we sent to {email}, then sign in.</p>
+        </div>
+        <Link to="/sign-in" className="button button-primary account-button">
+          Sign in
+        </Link>
+      </main>
+    );
   }
 
   return (

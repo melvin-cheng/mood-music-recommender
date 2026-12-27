@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { chooseSong, deleteEntry, getEntry } from '../api';
 import { DeleteDialog } from '../components/DeleteDialog';
+import { EntryPhoto } from '../components/EntryPhoto';
 import { Masthead } from '../components/Masthead';
 import { MoodAndDate } from '../components/MoodAndDate';
 import { TrackList } from '../components/TrackList';
@@ -65,9 +66,9 @@ export function EntryPage() {
         {entry && (
           <div className={entry.image_path ? 'entry-spread' : 'entry-spread entry-spread-no-photo'}>
             {entry.image_path && (
-              <img
+              <EntryPhoto
                 className="entry-photo"
-                src={entry.image_path}
+                entryId={entry.id}
                 alt={entry.caption ? '' : 'Untitled photo'}
                 width={entry.image_width ?? undefined}
                 height={entry.image_height ?? undefined}

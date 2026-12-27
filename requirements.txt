@@ -6,3 +6,7 @@ torch
 transformers
 numpy
 pandas
+sqlmodel
+psycopg[binary]
+python-dotenv
+supabase

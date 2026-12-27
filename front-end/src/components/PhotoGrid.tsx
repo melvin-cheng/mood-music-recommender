@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { buildPhotoRows, isMobileGrid } from '../lib/photoRows';
 import type { Entry } from '../types';
+import { EntryPhoto } from './EntryPhoto';
 import { MoodAndDate } from './MoodAndDate';
 import './PhotoGrid.css';
 
@@ -28,7 +29,7 @@ export function PhotoGrid({ entries }: { entries: Entry[] }) {
           {row.items.map(({ entry, width }) => (
             <Link key={entry.id} to={`/entries/${entry.id}`} className="photo-item" style={{ width }}>
               {entry.image_path ? (
-                <img src={entry.image_path} alt={entry.caption || 'Untitled photo'} style={{ height: row.height }} />
+                <EntryPhoto entryId={entry.id} alt={entry.caption || 'Untitled photo'} style={{ height: row.height }} />
               ) : (
                 <span className="photo-caption" style={{ height: row.height }}>
                   <span>{entry.caption}</span>

@@ -4,7 +4,6 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   plugins: [react()],
   server: {
-    // In development, /api/recommend is passed on to FastAPI's /recommend.
     proxy: {
       '/api': {
         target: 'http://127.0.0.1:8000',
