@@ -1,0 +1,64 @@
+.photo-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.photo-row {
+  display: flex;
+  gap: 16px;
+}
+
+.photo-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.photo-item img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+.photo-caption {
+  display: flex;
+  align-items: center;
+  padding-right: 40px;
+  border-top: 1px solid var(--line);
+  font-size: 32px;
+  line-height: 40px;
+}
+
+/* Long captions end in "…" instead of running over the row below. */
+.photo-caption > span {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+
+.photo-grid-mobile {
+  gap: 24px;
+}
+
+.photo-grid-mobile .photo-caption {
+  padding-right: 0;
+}
+
+.photo-grid-mobile .photo-caption > span {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.photo-grid-mobile .mood-date {
+  flex-direction: column;
+  gap: 0;
+}
+
+.photo-grid-mobile .mood-date-separator {
+  display: none;
+}

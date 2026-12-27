@@ -1,0 +1,58 @@
+/* Shared by the Sign in, Sign up and Signed out pages. */
+.account {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-block: 96px 48px;
+}
+
+.account > * {
+  width: min(100%, 384px);
+}
+
+.account h1 {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 40px;
+}
+
+.account h2 {
+  margin-bottom: 8px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.account .account-button {
+  width: auto;
+  min-width: 128px;
+}
+
+.account-form .account-button {
+  margin-top: 8px;
+}
+
+.account-hint {
+  color: var(--text-hint);
+}
+
+.account-link {
+  display: inline-block;
+  padding-block: 12px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 647px) {
+  .account {
+    padding-top: 64px;
+  }
+}

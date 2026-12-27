@@ -1,0 +1,29 @@
+.delete-dialog {
+  width: min(100% - 48px, 448px);
+  padding: 24px;
+  border: 1px solid var(--line);
+  background: var(--background);
+  color: var(--text);
+}
+
+.delete-dialog::backdrop {
+  background: rgb(0 0 0 / 40%);
+}
+
+.delete-dialog h2 {
+  margin-bottom: 8px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.delete-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.delete-dialog-cancel {
+  border: 2px solid var(--text);
+}

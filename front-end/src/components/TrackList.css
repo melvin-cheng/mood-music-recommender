@@ -1,0 +1,93 @@
+.track-list {
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+  list-style: none;
+  container-type: inline-size;
+}
+
+.track {
+  display: flex;
+  gap: 8px;
+  padding-block: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.track-number {
+  flex: 0 0 24px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.track-content {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.track-information {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.track-name {
+  font-weight: 600;
+}
+
+.track-artist {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 16px;
+}
+
+.track-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 16px;
+}
+
+.track-actions > * {
+  display: flex;
+  align-items: center;
+  min-width: 48px;
+  min-height: 48px;
+}
+
+.track-actions a {
+  text-decoration: underline;
+}
+
+.track-choose:hover {
+  text-decoration: underline;
+}
+
+.track-chosen .track-number,
+.track-chosen .track-name,
+.track-chosen .track-choose {
+  color: var(--accent);
+}
+
+.track-chosen .track-number {
+  font-weight: 600;
+}
+
+/* When the list is narrow, the actions move below the song. */
+@container (max-width: 439px) {
+  .track {
+    padding-block: 8px;
+  }
+
+  .track-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .track-actions {
+    gap: 16px;
+  }
+}

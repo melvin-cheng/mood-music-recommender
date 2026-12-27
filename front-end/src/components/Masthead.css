@@ -1,0 +1,19 @@
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 73px;
+  border-bottom: 1px solid var(--line);
+}
+
+.masthead-name {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+  padding-block: 12px;
+}
+
+.masthead-actions {
+  display: flex;
+  gap: 24px;
+}

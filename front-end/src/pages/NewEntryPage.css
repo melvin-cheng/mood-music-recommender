@@ -1,0 +1,142 @@
+.composer {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-block: 56px 48px;
+}
+
+.composer-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.composer-heading h1 {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 40px;
+}
+
+.composer-heading p {
+  color: var(--text-hint);
+}
+
+.composer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.composer-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 624fr) minmax(0, 512fr);
+  gap: 64px;
+  align-items: start;
+}
+
+.composer-field {
+  gap: 12px;
+}
+
+.composer-field textarea {
+  display: block;
+  min-height: 256px;
+  padding: 16px;
+  resize: vertical;
+}
+
+.upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 256px;
+  padding: 16px;
+  border: 1px dashed var(--field-line);
+  border-radius: 4px;
+  background: #fafafa;
+  text-align: center;
+}
+
+.upload-dragging {
+  border-color: var(--text);
+  background: #f0f0f0;
+}
+
+.upload-instruction {
+  font-weight: 600;
+}
+
+.upload-formats {
+  color: var(--text-hint);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.upload-preview {
+  display: block;
+  max-width: 100%;
+  max-height: 400px;
+}
+
+.upload-actions {
+  display: flex;
+  gap: 24px;
+}
+
+.upload-actions .button {
+  align-self: center;
+}
+
+/* The design's "Choose photo" button is 50px tall including its border. */
+.upload-actions .button-outline {
+  min-height: 50px;
+}
+
+.composer-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.composer-actions {
+  display: flex;
+  gap: 24px;
+  margin-left: auto;
+}
+
+@media (max-width: 847px) {
+  .composer,
+  .composer-form {
+    gap: 28px;
+  }
+
+  .composer {
+    padding-block: 32px;
+  }
+
+  .composer-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .composer-field textarea {
+    min-height: 120px;
+  }
+
+  .upload {
+    min-height: 198px;
+  }
+
+  .upload-instruction {
+    display: none;
+  }
+
+  .composer-footer {
+    padding-top: 16px;
+  }
+}

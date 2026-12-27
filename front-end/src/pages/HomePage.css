@@ -1,0 +1,45 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-block: 48px 64px;
+}
+
+.home-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.home-heading h1 {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 40px;
+}
+
+.home-heading p {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 16px;
+}
+
+.home-message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding-top: 64px;
+  font-size: 20px;
+  line-height: 24px;
+}
+
+@media (max-width: 647px) {
+  .home {
+    gap: 24px;
+    padding-block: 32px 48px;
+  }
+
+  .home-message {
+    padding-top: 48px;
+  }
+}
