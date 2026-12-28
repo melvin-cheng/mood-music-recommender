@@ -15,7 +15,7 @@ from sqlmodel import Session, select
 
 SONGS_CSV_PATH = os.environ.get("SONGS_CSV_PATH", "data/tracks_cleaned.csv")
 
-# Global recommender instance so that it can be reused across requests and not reloaded every time
+# Global recommender instance so that it can be reused 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     global recommender
@@ -40,7 +40,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Shared by /recommend and /entries: checks the input, then finds the songs and moods
+# Used by /recommend and /entries 
+# Checks the input, then finds the songs and moods
 def get_songs_and_moods(image_file: UploadFile | None, caption: str | None, k: int) -> dict:
     # At least one of photo or caption is needed
     if image_file is None and (not caption or not caption.strip()):

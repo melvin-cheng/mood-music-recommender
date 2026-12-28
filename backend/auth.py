@@ -12,7 +12,7 @@ bearer = HTTPBearer()
 def get_user_id(credentials: HTTPAuthorizationCredentials = Depends(bearer)) -> UUID:
     try:
         response = supabase.auth.get_user(credentials.credentials)
-    except AuthRetryableError:  # Supabase couldn't be reached, so the token may still be fine
+    except AuthRetryableError:
         raise HTTPException(status_code=503, detail="Sign-in can't be checked right now. Try again.")
     except AuthError:
         raise HTTPException(status_code=401, detail="Please sign in again.")

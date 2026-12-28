@@ -3,8 +3,8 @@
 2. Score it against each mood's text embedding using cosine similarity.
 3. Softmax over scores -> mood distribution.
 4. Share the k songs out between the strongest moods.
-5. For each mood, find songs in its genres with the closest audio features,
-   then pick among them at random, favouring popular ones.
+5. Then for each mood, find songs in its genres with the closest audio features,
+   then pick among them, favouring popular ones.
 """
 from __future__ import annotations
 from dataclasses import dataclass
@@ -63,9 +63,7 @@ def _load_dataset(path: str) -> pd.DataFrame:
     text_cols = ["track_id", "track_name", "artists", "track_genre"]
     df = pd.read_csv(path, usecols=text_cols + raw_cols + ["popularity", "speechiness"])
     df = df.dropna(subset=raw_cols + text_cols)
-
-    # The data has no language column, so an artist counts as non-English when
-    # a quarter or more of their songs are in non-English genres.
+    
     foreign_share = df["track_genre"].isin(NON_ENGLISH_GENRES).groupby(df["artists"]).mean()
     foreign_artists = foreign_share[foreign_share >= 0.25].index
 
