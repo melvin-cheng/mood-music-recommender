@@ -1,6 +1,7 @@
 import io
 import os
 from contextlib import asynccontextmanager
+from uuid import UUID
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Response, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from PIL import Image
@@ -8,6 +9,7 @@ from pydantic import BaseModel
 from .recommender import MusicMoodRecommender
 from .mood_anchors import MOODS
 from .database import create_tables, get_session, Entry
+from .auth import get_user_id
 from .storage import save_photo, load_photo, delete_photo
 from sqlmodel import Session, select
 
@@ -79,12 +81,14 @@ def create_entry(
     image_file: UploadFile | None = File(None),
     caption: str | None = Form(None),
     k: int = Form(default=10, ge=1, le=500),
-    session: Session = Depends(get_session)
+    session: Session = Depends(get_session),
+    user_id: UUID = Depends(get_user_id),
 ):
     result = get_songs_and_moods(image_file, caption, k)
 
     # Save the entry to the database
     entry = Entry(
+        user_id=user_id,
         caption=caption,
         mood=result["moods"][0]["name"] if result["moods"] else None,
         songs=result["recommendations"],
@@ -100,22 +104,22 @@ def create_entry(
 
     return entry
 
-# Finds one entry, or returns a 404
-def find_entry(entry_id: int, session: Session) -> Entry:
+# Finds one of this person's entries, or returns a 404
+def find_entry(entry_id: int, session: Session, user_id: UUID) -> Entry:
     entry = session.get(Entry, entry_id)
-    if entry is None:
+    if entry is None or entry.user_id != user_id:
         raise HTTPException(status_code=404, detail="Entry not found.")
     return entry
 
-# Returns all entries, newest first
+# Returns this person's entries, newest first
 @app.get("/entries")
-def get_entries(session: Session = Depends(get_session)):
-    return session.exec(select(Entry).order_by(Entry.created_at.desc())).all()
+def get_entries(session: Session = Depends(get_session), user_id: UUID = Depends(get_user_id)):
+    return session.exec(select(Entry).where(Entry.user_id == user_id).order_by(Entry.created_at.desc())).all()
 
 # Returns one entry
 @app.get("/entries/{entry_id}")
-def get_entry(entry_id: int, session: Session = Depends(get_session)):
-    return find_entry(entry_id, session)
+def get_entry(entry_id: int, session: Session = Depends(get_session), user_id: UUID = Depends(get_user_id)):
+    return find_entry(entry_id, session, user_id)
 
 # What PATCH accepts: a song's id, or null to clear the choice
 class ChooseSong(BaseModel):
@@ -123,8 +127,8 @@ class ChooseSong(BaseModel):
 
 # Chooses a song for an entry
 @app.patch("/entries/{entry_id}")
-def update_entry(entry_id: int, body: ChooseSong, session: Session = Depends(get_session)):
-    entry = find_entry(entry_id, session)
+def update_entry(entry_id: int, body: ChooseSong, session: Session = Depends(get_session), user_id: UUID = Depends(get_user_id)):
+    entry = find_entry(entry_id, session, user_id)
     entry.chosen_track_id = body.chosen_track_id
     session.commit()
     session.refresh(entry)
@@ -132,8 +136,8 @@ def update_entry(entry_id: int, body: ChooseSong, session: Session = Depends(get
 
 # Deletes an entry and its photo
 @app.delete("/entries/{entry_id}", status_code=204)
-def delete_entry(entry_id: int, session: Session = Depends(get_session)):
-    entry = find_entry(entry_id, session)
+def delete_entry(entry_id: int, session: Session = Depends(get_session), user_id: UUID = Depends(get_user_id)):
+    entry = find_entry(entry_id, session, user_id)
     path = entry.image_path
     session.delete(entry)
     session.commit()
@@ -142,8 +146,8 @@ def delete_entry(entry_id: int, session: Session = Depends(get_session)):
 
 # Returns an entry's photo
 @app.get("/entries/{entry_id}/photo")
-def get_photo(entry_id: int, session: Session = Depends(get_session)):
-    entry = find_entry(entry_id, session)
+def get_photo(entry_id: int, session: Session = Depends(get_session), user_id: UUID = Depends(get_user_id)):
+    entry = find_entry(entry_id, session, user_id)
     if entry.image_path is None:
         raise HTTPException(status_code=404, detail="This entry has no photo.")
     return Response(load_photo(entry.image_path), media_type="image/jpeg")
